@@ -2,14 +2,17 @@
 The following models are used in Renegade.  
 
 ## Application Models
-### Article
-Used to represent articles on the site  
+### Category
+Used to represent categories for articles on the site  
 ```php
-namespace Renegade\Models\Site\Article
+namespace Renegade\Models\Site\Category
  
 Schema:
      id: integer,  
-     // Todo, come up with fields
+     parent_id: unsigned integer,  
+     order: integer|default:1,
+     name: string,   
+     slug: string|unique,   
      created_at: timestamp|nullable,  
      updated_at: timestamp|nullable,  
      deleted_at: timestamp|nullable
@@ -22,7 +25,13 @@ namespace Renegade\Models\Site\Page
  
 Schema:
      id: integer,  
-     // Todo, come up with fields
+     title: string, 
+     excerpt: text, 
+     body: text, 
+     slug: string|unique,
+     meta_description: text|nullable,  
+     meta_keywords: text|nullable,  
+     status: integer|default:0,  
      created_at: timestamp|nullable,  
      updated_at: timestamp|nullable,  
      deleted_at: timestamp|nullable
@@ -42,7 +51,7 @@ Schema:
 ```
 
 ### Menu Item
-Used to represent menu items on the site  
+Used to represent menu items on the site  (one menu to many menu items)
 ```php
 namespace Renegade\Models\Site\MenuItem
  
@@ -50,6 +59,27 @@ Schema:
      id: integer,  
      menu_id: unsigned integer,  
      // Todo, come up with fields
+     created_at: timestamp|nullable,  
+     updated_at: timestamp|nullable,  
+     deleted_at: timestamp|nullable
+```
+
+### Posts
+Used to represent posts on the site  (one category to many posts)
+```php
+namespace Renegade\Models\Site\Article
+ 
+Schema:
+     id: integer,  
+     author_id: unsigned integer, 
+     category_id: unsigned integer,  
+     title: string, 
+     excerpt: text, 
+     body: text, 
+     slug: string|unique,
+     meta_description: text|nullable,  
+     meta_keywords: text|nullable,  
+     status: integer|default:0,  
      created_at: timestamp|nullable,  
      updated_at: timestamp|nullable,  
      deleted_at: timestamp|nullable
