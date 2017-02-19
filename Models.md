@@ -44,7 +44,7 @@ namespace Renegade\Models\Site\Menu
  
 Schema:
      id: integer,   
-     // Todo, come up with fields
+     name: string|unique,
      created_at: timestamp|nullable,  
      updated_at: timestamp|nullable,  
      deleted_at: timestamp|nullable
@@ -57,8 +57,14 @@ namespace Renegade\Models\Site\MenuItem
  
 Schema:
      id: integer,  
-     menu_id: unsigned integer,  
-     // Todo, come up with fields
+     menu_id: unsigned integer|nullable,  
+     title: string,  
+     url: string,  
+     target: string|default:"_self",
+     icon_class: string|nullable,
+     color: string|nullable,
+     parent_id: integer|nullable,
+     order: integer,          
      created_at: timestamp|nullable,  
      updated_at: timestamp|nullable,  
      deleted_at: timestamp|nullable
