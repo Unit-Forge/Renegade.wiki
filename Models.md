@@ -80,6 +80,7 @@ Schema:
      author_id: unsigned integer, 
      category_id: unsigned integer,  
      title: string, 
+     seo_title: string|nullable, 
      excerpt: text, 
      body: text, 
      slug: string|unique,
