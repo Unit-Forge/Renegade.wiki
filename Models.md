@@ -70,7 +70,7 @@ Schema:
      deleted_at: timestamp|nullable
 ```
 
-### Posts
+### Post
 Used to represent posts on the site  (one category to many posts)
 ```php
 namespace Renegade\Models\Site\Article
