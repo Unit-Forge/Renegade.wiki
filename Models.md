@@ -27,9 +27,24 @@ namespace Renegade\Models\Access\User\Application
  
 Schema:
      id: integer,  
-     user_id: string,
+     user_id: unsigned integer,
      application: json,
      status: integer|default:0
+     created_at: timestamp|nullable,  
+     updated_at: timestamp|nullable,  
+     deleted_at: timestamp|nullable
+```  
+
+### Teamspeak
+Used to represent the teamspeak identity for a user
+```php
+namespace Renegade\Models\Access\User\Teamspeak
+ 
+Schema:
+     id: integer,  
+     user_id: unsigned integer,
+     uuid: string|unique,
+     description: string,
      created_at: timestamp|nullable,  
      updated_at: timestamp|nullable,  
      deleted_at: timestamp|nullable
