@@ -20,6 +20,21 @@ Schema:
      deleted_at: timestamp|nullable
 ```
 
+### Application
+Used to represent the application of a user
+```php
+namespace Renegade\Models\Access\User\Application
+ 
+Schema:
+     id: integer,  
+     user_id: string,
+     application: json,
+     status: integer|default:0
+     created_at: timestamp|nullable,  
+     updated_at: timestamp|nullable,  
+     deleted_at: timestamp|nullable
+```  
+
 ## Unit  
 ### Rank  
 Used to represent Ranks
@@ -32,21 +47,6 @@ Schema:
      teamspeak_id: unsigned integer|nullable,
      next_rank_id: unsigned integer|nullable,  
      order: unsigned integer|default:0,  
-     created_at: timestamp|nullable,  
-     updated_at: timestamp|nullable,  
-     deleted_at: timestamp|nullable
-```
-
-### Application
-Used to represent the application of a user
-```php
-namespace Renegade\Models\Access\User\Application
- 
-Schema:
-     id: integer,  
-     user_id: string,
-     application: json,
-     status: integer|default:0
      created_at: timestamp|nullable,  
      updated_at: timestamp|nullable,  
      deleted_at: timestamp|nullable
