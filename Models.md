@@ -1,6 +1,7 @@
 # Models
-The following models are used in Renegade.
-## App  
+The following models are used in Renegade.  
+  
+## User Model and Relationships
 ### User
 The Base User model used as authenticate users on the application.  
 ```php
@@ -21,7 +22,7 @@ Schema:
 ```
 
 ### Application
-Used to represent the application of a user
+Used to represent the application of a user (one user to one application)
 ```php
 namespace Renegade\Models\Access\User\Application
  
@@ -36,7 +37,7 @@ Schema:
 ```  
 
 ### Teamspeak
-Used to represent the teamspeak identity for a user
+Used to represent the teamspeak identity for a user (one user to many)
 ```php
 namespace Renegade\Models\Access\User\Teamspeak
  
@@ -50,7 +51,7 @@ Schema:
      deleted_at: timestamp|nullable
 ```  
 
-## Unit  
+## Unit Models
 ### Rank  
 Used to represent Ranks
 ```php
