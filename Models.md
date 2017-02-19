@@ -1,6 +1,60 @@
 # Models
 The following models are used in Renegade.  
-  
+
+## Application Models
+### Article
+Used to represent articles on the site  
+```php
+namespace Renegade\Models\Site\Article
+ 
+Schema:
+     id: integer,  
+     // Todo, come up with fields
+     created_at: timestamp|nullable,  
+     updated_at: timestamp|nullable,  
+     deleted_at: timestamp|nullable
+```
+
+### Page
+Used to represent pages on the site  
+```php
+namespace Renegade\Models\Site\Page
+ 
+Schema:
+     id: integer,  
+     // Todo, come up with fields
+     created_at: timestamp|nullable,  
+     updated_at: timestamp|nullable,  
+     deleted_at: timestamp|nullable
+```
+
+### Menu
+Used to represent menus on the site  
+```php
+namespace Renegade\Models\Site\Menu
+ 
+Schema:
+     id: integer,   
+     // Todo, come up with fields
+     created_at: timestamp|nullable,  
+     updated_at: timestamp|nullable,  
+     deleted_at: timestamp|nullable
+```
+
+### Menu Item
+Used to represent menu items on the site  
+```php
+namespace Renegade\Models\Site\MenuItem
+ 
+Schema:
+     id: integer,  
+     menu_id: unsigned integer,  
+     // Todo, come up with fields
+     created_at: timestamp|nullable,  
+     updated_at: timestamp|nullable,  
+     deleted_at: timestamp|nullable
+```
+
 ## User Model and Relationships
 ### User
 The Base User model used as authenticate users on the application.  
